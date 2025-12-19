@@ -8,7 +8,7 @@ generator client {
 provider = "prisma-client-js" 
 } 
 datasource db { 
-provider = "sqlite" 
+provider = "sqlite"
 url      = "file:./dev.db"
 } 
 model Usuario{ 

@@ -12,7 +12,7 @@ exports.usuarios = async (req, res) => {
   }
 };
 
-exports.usuarioPorID = async (req, res) => {
+exports.usuarioPorId = async (req, res) => {
   try {
     const id = Number(req.params.id); 
     const usuario = await prisma.usuario.findUnique({

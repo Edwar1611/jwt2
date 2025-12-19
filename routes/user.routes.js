@@ -1,11 +1,16 @@
-const express = require("express"); 
-const router = express.Router(); 
-const {usuarios,usuariosPorID,eliminarUsuario,actualizarUsuario} = require("../controllers/user.controller"); 
+const express = require("express");
+const router = express.Router();
 
+const {usuarios,usuarioPorId,eliminarUsuario,actualizarUsuario} = require("../controllers/user.controller");
 const auth=require("../middleware/auth.middleware");
 
-router.get("/usuarios",auth, usuarios);
-router.get("/usuarios/:id",auth, usuariosPorID);
-router.delete("/:id", eliminarUsuario);
-router.put("/:id", actualizarUsuario);
+router.get("/usuarios", auth,usuarios)
+//router.get("/usuarios",usuarios)
+
+router.get("/usuarios/:id", auth, usuarioPorId);
+//router.get("/usuarios/:id", usuarioPorId);
+
+router.delete("/usuarios/eliminar", auth, eliminarUsuario);
+router.patch("/usuarios/actualizar", auth, actualizarUsuario);
+
 module.exports = router;
